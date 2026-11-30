@@ -34,4 +34,4 @@ Never use the old working name, Nudge, or its `nd-` prefix.
 - **Copy code is the only way people get a component.** No install command, no npm package.
 - No runtime dependencies beyond React. No animation libraries.
 - Every component keeps keyboard support, 44px hit targets and a reduced-motion fallback.
-- The repo still holds the v0 HTML snippets in `components/*.html` until they are ported to React.
+- `react/components/` holds the components. `lab/` holds the plain HTML prototypes where motion is designed first.
