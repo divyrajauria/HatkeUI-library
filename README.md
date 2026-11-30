@@ -1,67 +1,48 @@
 # Hatke UI
 
-Everyday UI components with one considered idea about motion each.
-Copy one, paste it into your page, and it works: HTML, CSS and a few lines of plain JavaScript, no dependencies.
+Everyday UI components, each rebuilt around a physical idea: jelly, ink, string, gravity.
+*Hatke* is Hindi for "offbeat": standard controls, moved differently.
 
-> v0, ten components. *Hatke* is Hindi for “offbeat”: standard controls, moved differently.
+Copy one file, paste it into your React project, and it works. React 19 and Tailwind 4,
+no animation library, no package to install.
 
 ## The ten
 
 | Component | The idea |
 | --- | --- |
-| Toggle | The knob stretches on press and leaves the colour behind it as it travels. |
-| Checkbox | The box squeezes on press, then the check is drawn in like a pen stroke. |
-| Button | Folds into a circle while it works, opens back up with a check or a shake. |
-| Tabs | Inchworm underline: the leading edge leaves first, the trailing edge follows. |
-| Tooltip | One tooltip that travels between buttons once it has appeared. |
-| Toast stack | A deck that fans out on hover, with timers you can see and pause. |
-| Slider | The value bubble leans back against the drag and settles when you stop. |
-| Text field | Refuses a character it can't take, with a small dampened shake. |
-| Accordion | Opens on a grid track, then its lines arrive top to bottom. |
-| Stepper | Odometer: only the changed digits roll, and the number bumps at the limit. |
+| Jelly toggle | The knob squashes, stretches with its speed, and can be dragged and thrown. |
+| Rubber-stamp checkbox | Each check is stamped at a new angle, with ink spatter. Unchecked, it falls off. |
+| Scatter button | While saving, the label orbits as dots. A failure brings the letters back scrambled. |
+| Lens tabs | A liquid lens slides under the labels and recolours letters exactly where it passes. |
+| Balloon tooltip | A balloon on a string that bobs, swings between buttons and leans toward the pointer. |
+| Toast pile | Toasts land crooked on a pile, each burning down a fuse that pauses while you read. |
+| Pluck slider | The track is a guitar string that bends under the thumb and twangs on release. |
+| Gravity field | Letters drop in with weight, deleted ones fall out, refused ones bounce off. |
+| Spring drawers | Drawers open on springs so the ones below bump, and can be pulled open. |
+| Squish stepper | The buttons squeeze the number; hold to speed up until the digits blur. |
 
-## Motion rules every component follows
+## Rules every component keeps
 
-1. React on press, resolve on release.
-2. Motion carries direction.
-3. State first, animation second. Nothing waits on an animation; everything can be interrupted.
-4. A refusal is a shake, not a dialog.
-5. One check mark, drawn the same way everywhere.
-6. Two curves (`cubic-bezier(.2,.8,.2,1)` for travel, `cubic-bezier(.34,1.56,.64,1)` for settling), three speeds (120 / 200 / 320ms).
-   With reduced motion on, the state still changes and the travel, overshoot and shake are switched off.
+- **Tap always works.** Drag, fling, hold and pluck are extras on top of a normal tap or keypress.
+- **Never wait on the fun.** The state changes the moment you act; motion plays on top and can be interrupted.
+- **Calm when asked.** With reduced motion on, everything still works and changes state, with the physics switched off.
 
-## Theming
+Every component also has keyboard support, 44px hit targets and labels for screen readers.
 
-Every component reads these variables, with fallbacks, so it works with none of them set:
-
-```css
-:root {
-  --hk-accent: #2f54eb;  /* the one accent */
-  --hk-ink: #121418;     /* text, dark fills */
-  --hk-paper: #ffffff;   /* surfaces */
-  --hk-line: #c9ced6;    /* borders */
-  --hk-muted: #dde1e7;   /* tracks, hovers */
-  --hk-sub: #5a606c;     /* secondary text */
-  --hk-danger: #d92d20;  /* errors */
-  --hk-on-accent: #fff;  /* icons on accent and danger */
-}
-```
-
-## How this repo works
+## Where things are
 
 ```
-components/<name>.html   one self-contained snippet per component: the single source
-components/index.json    names, ideas and specs shown on the library page
-site/template.html       the library page around them
-build.js                 builds dist/ from the two above
-dist/index.html          the library page, a full document for any static host
-dist/artifact.html       the same page, published as the live claude.ai link
+react/   the components to copy (react/components/*.tsx) and a playground to try them
+lab/     plain HTML prototypes, where each component's motion is designed first
 ```
 
-Edit a snippet in `components/`, then run:
+- **To use a component**, open `react/components/`, copy the file you want, and follow `react/README.md` for the colour variables.
+- **To try them all**, run the playground:
 
 ```bash
-node build.js
+cd react
+npm install
+npm run dev
 ```
 
-The page runs each snippet exactly as written, and **Copy code** copies the file byte for byte, so the page and the code can't drift apart.
+- **To see a prototype**, open `lab/index.html` in a browser.
